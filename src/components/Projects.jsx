@@ -27,9 +27,9 @@ const projects = [
       'My second portfolio website, designed with modern animations and an interactive layout to present my professional journey, IT skills, leadership, and ministry experience.',
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
     icon: Sparkles,
-    status: 'In Progress',
-    live: '',
-    github: '',
+    status: 'Published',
+    live: 'https://mark-professional-portfolio.vercel.app/',
+    github: 'https://github.com/markanthonypobeda-ui/mark-professional-portfolio',
   },
   {
     title: 'Food Delivery App',
