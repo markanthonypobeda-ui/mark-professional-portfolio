@@ -17,7 +17,7 @@ const certificates = [
   },
   {
     icon: BookOpen,
-    title: 'World International Ministries',
+    title: 'Word International Ministries',
     category: 'Ministry Training',
     description:
       'A ministry learning experience that helped strengthen my understanding of Christian service.',
