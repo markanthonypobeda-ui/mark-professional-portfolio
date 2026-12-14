@@ -85,11 +85,14 @@ const experiences = [
 
 function Experience() {
   return (
-    <section id="experience" className="relative overflow-hidden px-6 py-28 md:px-12">
+    <section
+      id="experience"
+      className="relative overflow-hidden px-6 py-24 md:px-12"
+    >
       <div className="absolute left-0 top-20 h-72 w-72 rounded-full bg-blue-600/10 blur-[120px]" />
       <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-purple-600/10 blur-[120px]" />
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto w-full max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -116,65 +119,50 @@ function Experience() {
           </p>
         </motion.div>
 
-        <div className="relative">
-          <div className="absolute bottom-0 left-5 top-0 w-px bg-gradient-to-b from-blue-500 via-purple-500 to-transparent md:left-1/2" />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:gap-8">
+          {experiences.map((item, index) => {
+            const Icon = item.icon
 
-          <div className="space-y-10">
-            {experiences.map((item, index) => {
-              const Icon = item.icon
-              const isRight = index % 2 !== 0
-
-              return (
-                <motion.div
-                  key={`${item.organization}-${item.period}`}
-                  initial={{ opacity: 0, y: 35 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  className={`relative flex pl-14 md:w-1/2 md:pl-0 ${
-                    isRight
-                      ? 'md:ml-auto md:justify-start md:pl-12'
-                      : 'md:justify-end md:pr-12'
-                  }`}
-                >
-                  <div className="absolute left-0 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-purple-400/40 bg-slate-950 text-purple-400 md:left-auto md:right-[-20px]">
-                    <Icon size={19} />
+            return (
+              <motion.div
+                key={`${item.organization}-${item.period}`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
+                whileHover={{ y: -6 }}
+                className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur-xl transition duration-300 hover:border-purple-400/40 hover:bg-white/[0.08]"
+              >
+                <div className="mb-6 flex items-start justify-between gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-purple-400/20 bg-purple-500/10 text-purple-300">
+                    <Icon size={23} />
                   </div>
 
-                  {isRight && (
-                    <div className="absolute left-[-20px] top-6 z-10 hidden h-10 w-10 items-center justify-center rounded-full border border-purple-400/40 bg-slate-950 text-purple-400 md:flex">
-                      <Icon size={19} />
-                    </div>
-                  )}
+                  <span className="rounded-full border border-purple-400/20 bg-purple-500/10 px-3 py-2 text-xs font-semibold text-purple-300">
+                    {item.period}
+                  </span>
+                </div>
 
-                  <motion.div
-                    whileHover={{ y: -6 }}
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:border-purple-400/40"
-                  >
-                    <span className="mb-3 inline-block rounded-full border border-purple-400/20 bg-purple-500/10 px-3 py-1 text-xs font-semibold text-purple-300">
-                      {item.period}
-                    </span>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
+                  {item.category}
+                </p>
 
-                    <h3 className="mb-2 text-xl font-bold text-white">
-                      {item.organization}
-                    </h3>
+                <h3 className="mb-3 text-xl font-bold leading-snug text-white transition group-hover:text-purple-300">
+                  {item.organization}
+                </h3>
 
-                    <h4 className="mb-3 font-semibold text-blue-300">
-                      {item.role}
-                    </h4>
+                <h4 className="mb-4 font-semibold leading-relaxed text-blue-300">
+                  {item.role}
+                </h4>
 
-                    <p className="mb-4 text-sm leading-7 text-gray-400">
-                      {item.description}
-                    </p>
+                <p className="mt-auto text-sm leading-7 text-gray-400">
+                  {item.description}
+                </p>
 
-                    <span className="text-xs uppercase tracking-wider text-gray-500">
-                      {item.category}
-                    </span>
-                  </motion.div>
-                </motion.div>
-              )
-            })}
-          </div>
+                <div className="mt-6 h-1 w-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 group-hover:w-24" />
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>
